@@ -17,20 +17,23 @@ Colors = {
     NewColor(0.62, 0.25, 1, 1),
     NewColor(0.4, 0.44, 1, 1),
     NewColor(0.4, 0.4, 0.4, 1),
-    NewColor(0, 0, 0, 1)
+    NewColor(0, 0, 0, 1),
 }
 
+ActiveColor = Colors[#Colors]
+ColorPicker = {}
+
 function SetActiveColor(color)
-    ActiveColor = {r = color.r, g = color.g, b = color.b, a = color.a}
+    ActiveColor = { r = color.r, g = color.g, b = color.b, a = color.a }
 end
 
 function InitializePalette(window)
     ColorPicker = {}
-    local width = window.height / 8
+    local width = window.height / 10
     local height = window.height / #Colors
     local x = window.width - width
     local counter = 0
-    for k, c in pairs(Colors) do
+    for _, c in pairs(Colors) do
         local y = counter * height
         local button = Button.new(NewPosition(x, y), NewSize(width, height), c, "", SetActiveColor)
         table.insert(ColorPicker, button)
@@ -38,7 +41,7 @@ function InitializePalette(window)
     end
 end
 
-function renderNonogramCreator(nonogram)
+function RenderNonogramCreator(nonogram)
     -- Renderiza as bordas e grade do nonograma
     love.graphics.setLineWidth(2)
     love.graphics.setColor(0.2, 0.2, 0.3, 1)
@@ -80,7 +83,7 @@ function renderNonogramCreator(nonogram)
     -- Renderiza as células
     for r, row in ipairs(nonogram.cells) do
         for c, cell in ipairs(row) do
-            if(cell.filled) then
+            if cell.filled then
                 local red = cell.color.r
                 local green = cell.color.g
                 local blue = cell.color.b
@@ -96,7 +99,7 @@ end
 
 function NonoCreatorUpdate(nonogram)
     if love.mouse.isDown(1) then
-        x, y = love.mouse.getPosition()
+        local x, y = love.mouse.getPosition()
         HandleNonoCreateClicks(x, y, nonogram)
     end
 end
@@ -115,7 +118,7 @@ function HandleNonoCreateClicks(x, y, nonogram)
         History:addSnapshot(NewSnapshot(cellPos, oldState, newState))
     end
     for i = 1, #ColorPicker do
-        if ClickHit(NewPosition(x, y), NewObjBound(ColorPicker[i].pos, ColorPicker[i].size)) then
+        if ClickHit(NewPosition(x, y), ColorPicker[i].bounds) then
             ColorPicker[i].action(ColorPicker[i].color)
         end 
     end
@@ -144,3 +147,4 @@ end
 function NonoCreateResize(window)
     InitializePalette(window)
 end
+
