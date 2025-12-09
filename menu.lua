@@ -4,21 +4,18 @@
 require("utils")
 
 function PlayNonoAction()
-	print("JOGANDO NONOGRAMA")
+	ActivePage = PLAY_NONO
 end
 
 function CreateNonoAction()
-	print("CRIANDO NONOGRAMA")
+	ActivePage = CREATE_NONO
 end
 
 function HandleMenuClicks(x, y)
-	local createNonoHit = ClickHit(NewPosition(x, y), NewObjBound(CreateNonoBtn.pos, CreateNonoBtn.size))
-	local playNonoHit = ClickHit(NewPosition(x, y), NewObjBound(PlayNonoBtn.pos, PlayNonoBtn.size))
-
-	if createNonoHit then
+	if ClickHit(NewPosition(x, y), CreateNonoBtn.bounds) then
 		CreateNonoBtn.action()
 	end
-	if playNonoHit then
+	if ClickHit(NewPosition(x, y), PlayNonoBtn.bounds) then
 		PlayNonoBtn.action()
 	end
 end

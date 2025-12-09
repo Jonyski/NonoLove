@@ -48,7 +48,7 @@ function love.draw()
 	if ActivePage == MENU then
 		RenderMenu()
 	elseif ActivePage == CREATE_NONO then
-		renderNonogramCreator(CurrentNonogram)
+		RenderNonogramCreator(CurrentNonogram)
 	else
 	end
 end

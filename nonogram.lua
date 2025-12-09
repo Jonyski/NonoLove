@@ -22,6 +22,7 @@ Hint.__index = Hint
 
 function Hint.new(celllist)
     local hint = {}
+    setmetatable(hint, Hint)
     local counter = 0
     for i = 1, #celllist do
         if celllist[i].filled then
@@ -31,6 +32,7 @@ function Hint.new(celllist)
             counter = 0
         end
     end
+    return hint
 end
 
 Nonogram = {}
@@ -63,6 +65,8 @@ function Nonogram.newEmpty(n, contextSize)
     nonogram.hints.columnHintsSize = NewSize(s, columnHintsHeight)
     nonogram.hints.rowHintsSize = NewSize(rowHintsWidth, s)
 
+    nonogram.bounds = NewObjBound(nonogram.pos, nonogram.size)
+
     return nonogram
 end
 
@@ -77,15 +81,15 @@ function Nonogram:resizeNono(window)
     self.pos = NewPosition(x, y)
     self.hints.columnHintsSize = NewSize(s, columnHintsHeight)
     self.hints.rowHintsSize = NewSize(rowHintsWidth, s)
+    self.bounds = NewObjBound(self.pos, self.size)
 end
 
 function Nonogram:hitCellIndexes(x, y)
-    local i, j
     x = x - self.pos.x
     y = y - self.pos.y
     local i = math.ceil(y / (self.size.height / self.dimension))
     local j = math.ceil(x / (self.size.width / self.dimension))
-    return {row = i, column = j}
+    return { row = i, column = j }
 end
 
 function Nonogram:getCellPos(r, c)
@@ -98,3 +102,4 @@ function Nonogram:getCellSize()
     local s = self.size.width / self.dimension
     return NewSize(s, s)
 end
+

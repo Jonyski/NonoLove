@@ -13,5 +13,6 @@ function Button.new(position, size, color, text, onClick)
 	button.color = color
 	button.label = text
 	button.action = onClick
+	button.bounds = NewObjBound(button.pos, button.size)
 	return button
 end
