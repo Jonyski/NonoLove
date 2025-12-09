@@ -17,6 +17,11 @@ function Cell.new(filled, color)
     return cell
 end
 
+function Cell:updateState(state)
+    self.filled = state.filled
+    self.color = state.color
+end
+
 Hint = {}
 Hint.__index = Hint
 

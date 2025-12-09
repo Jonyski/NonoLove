@@ -78,4 +78,7 @@ function love.keypressed(key, scancode, isrepeat)
 	if key == "escape" then
 		love.event.quit()
 	end
+	if ActivePage == CREATE_NONO then
+		HandleNonoCreateKeys(key, CurrentNonogram)
+	end
 end

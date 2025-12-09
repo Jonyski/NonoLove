@@ -19,6 +19,13 @@ function NewColor(r, g, b, a)
 	return { r = r, g = g, b = b, a = a }
 end
 
+function compColors(c1, c2)
+	return c1.r == c2.r and
+		   c1.g == c2.g and
+		   c1.b == c2.b and
+		   c1.a == c2.a
+end
+
 function NewObjBound(pos, size)
 	return { pos = pos, size = size }
 end
@@ -42,4 +49,8 @@ function ClickHit(clickPos, objBound)
 	else
 		return false
 	end
+end
+
+function CellState(cell)
+	return { filled = cell.filled, color = cell.color }
 end
