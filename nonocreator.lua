@@ -1,6 +1,11 @@
 require("nonogram")
 require("utils")
 require("button")
+require("history")
+
+ActiveColor = {r = 1, g = 0, b = 0, a = 1}
+ColorPicker = {}
+History = NonoHistory.new()
 
 Colors = {
     NewColor(0.4, 0.7, 0.3, 1),
@@ -100,15 +105,41 @@ function NonoCreatorUpdate(nonogram)
 end
 
 function HandleNonoCreateClicks(x, y, nonogram)
-    if ClickHit(NewPosition(x, y), nonogram.bounds) then
-        local cellHit = nonogram:hitCellIndexes(x, y)
-        nonogram.cells[cellHit.row][cellHit.column].color =
-            NewColor(ActiveColor.r, ActiveColor.g, ActiveColor.b, ActiveColor.a)
-        nonogram.cells[cellHit.row][cellHit.column].filled = true
+    if ClickHit(NewPosition(x, y), NewObjBound(nonogram.pos, nonogram.size)) then
+        local cellPos = nonogram:hitCellIndexes(x, y)
+        local cell = nonogram.cells[cellPos.row][cellPos.column]
+        -- armazenando estado antigo para inserir na história
+        local oldState = CellState(cell)
+        -- atualizando o estado da célula
+        local color = NewColor(ActiveColor.r, ActiveColor.g, ActiveColor.b, ActiveColor.a)
+        cell:updateState({filled = true, color = color})
+        -- atualizando a história
+        local newState = CellState(cell)
+        History:addSnapshot(NewSnapshot(cellPos, oldState, newState))
     end
     for i = 1, #ColorPicker do
         if ClickHit(NewPosition(x, y), ColorPicker[i].bounds) then
             ColorPicker[i].action(ColorPicker[i].color)
+        end 
+    end
+end
+
+function Undo(nonogram)
+    local snap = History:prevSnapshot()
+    nonogram.cells[snap.pos.row][snap.pos.column]:updateState(snap.oldState)
+end
+
+function Redo(nonogram)
+    local snap = History:nextSnapshot()
+    nonogram.cells[snap.pos.row][snap.pos.column]:updateState(snap.newState)
+end
+
+function HandleNonoCreateKeys(key, nonogram)
+    if love.keyboard.isDown("lctrl") then
+        if key == "z" then
+            Undo(nonogram)
+        elseif key == "y" or (key == "z" and love.keyboard.isDown("lshift")) then
+            Redo(nonogram)
         end
     end
 end
